@@ -1,6 +1,9 @@
 import { test } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { newPatient } from '../../data/patientData.js';
+
+
 
 test('Register Patient And Book Appointment', async ({ page }) => {
 
@@ -21,7 +24,7 @@ test('Register Patient And Book Appointment', async ({ page }) => {
   // Search New Patient
   await calendarFrame
     .getByPlaceholder('Search by Name / File No /')
-    .fill('Kishori');
+    .fill(newPatient.firstName);
 
   await calendarFrame
     .locator('#btnPatientSearch')
@@ -42,7 +45,7 @@ test('Register Patient And Book Appointment', async ({ page }) => {
   // Last Name
   await patientFrame
     .locator('#txtLastName')
-    .fill('Bhagwat');
+    .fill(newPatient.lastName);
 
   // Gender
   await patientFrame
@@ -50,7 +53,7 @@ test('Register Patient And Book Appointment', async ({ page }) => {
     .click();
 
   await patientFrame
-    .getByRole('option', { name: 'M' })
+    .getByRole('option', { name: newPatient.gender })
     .click();
 
   // DOB
@@ -74,7 +77,7 @@ await patientFrame
   .getByTitle('Previous Year')
   .dblclick();
 
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i < newPatient.previousYearClicks; i++) {
   await patientFrame
     .getByTitle('Previous Year')
     .click();
@@ -83,13 +86,13 @@ for (let i = 0; i < 10; i++) {
 await page.waitForTimeout(500);
 
 await patientFrame
-  .getByText('May')
+  .getByText(newPatient.birthMonth)
   .click();
 
 await page.waitForTimeout(500);
 
 await patientFrame
-  .getByRole('cell', { name: '14' })
+  .getByRole('cell', { name: newPatient.birthDay })
   .click();
 
 await page.waitForTimeout(1000);
@@ -100,10 +103,10 @@ await page.waitForTimeout(1000);
 
   await patientFrame
     .getByRole('searchbox', { name: 'Search' })
-    .fill('Indian');
+    .fill(newPatient.nationality);
 
   await patientFrame
-    .getByRole('option', { name: 'Indian' })
+    .getByRole('option', { name: newPatient.nationality })
     .click();
 
 await patientFrame
@@ -113,20 +116,20 @@ await patientFrame
   // Contact Details
   await patientFrame
     .locator('#txtPrimary_cp_CtrlQuickPatient1_CtrlContactDetails1_CtrlMaster1_pnlMain_7_Mobile')
-    .fill('4578963214');
+    .fill(newPatient.mobile);
 
   await patientFrame
     .locator('#txtPrimary_cp_CtrlQuickPatient1_CtrlContactDetails1_CtrlMaster1_pnlMain_7_Email_1')
-    .fill('Kishori@gmail.com');
+    .fill(newPatient.email);
 
   // Address
   await patientFrame
     .locator('#txtPrimary_cp_CtrlQuickPatient1_CtrlAddress1_CtrlMaster1_pnlMain_6_Address1')
-    .fill('Jharkhand');
+    .fill(newPatient.address);
 
   await patientFrame
     .locator('#txtPrimary_cp_CtrlQuickPatient1_CtrlAddress1_CtrlMaster1_pnlMain_6_City')
-    .fill('Giridih');
+    .fill(newPatient.city);
 
 await patientFrame
   .locator('#btnSave')

@@ -1,6 +1,8 @@
 import { test } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { testData } from '../../data/testData.js';
+import { testPatient } from '../../data/patientData.js';
 
 test('Edit Appointment Duration Doctor Resource', async ({ page }) => {
 
@@ -21,7 +23,7 @@ test('Edit Appointment Duration Doctor Resource', async ({ page }) => {
   // Search Patient
   await frame
     .getByPlaceholder('Search by Name / File No /')
-    .fill('Yt');
+   .fill(testPatient.searchName);
 
   await frame
     .locator('#btnPatientSearch')
@@ -97,11 +99,11 @@ test('Edit Appointment Duration Doctor Resource', async ({ page }) => {
     .locator('.select2-selection.select2-selection--single.select2-selection--clearable > .select2-selection__arrow')
     .click();
 
-  await frame
-    .getByRole('option', {
-      name: 'Arun Mukherjee'
-    })
-    .click();
+await frame
+  .getByRole('option', {
+    name: testData.doctorName
+  })
+  .click();
 
   await frame
     .locator('#dvApptDetailsBody')
@@ -114,14 +116,14 @@ test('Edit Appointment Duration Doctor Resource', async ({ page }) => {
 
   await frame
     .getByRole('option', {
-      name: 'LHR Deep'
+      name: testData.resourceName
     })
     .click();
 
   // Add Service
-  await frame
-    .getByText('Add Service')
-    .click();
+await frame
+  .getByText(testData.addService)
+  .click();
 
   const addItems = frame.getByTitle('Add Item');
 
@@ -158,11 +160,11 @@ await page.waitForTimeout(1000);
     .getByTitle('Delete Appointment.')
     .click();
 
-  await frame
-    .getByRole('button', {
-      name: 'Yes, delete'
-    })
-    .click();
+await frame
+  .getByRole('button', {
+    name: testData.yesDelete
+  })
+  .click();
 
   await page.waitForTimeout(3000);
 
@@ -177,14 +179,14 @@ await page.waitForTimeout(1000);
     .click();
 
   await frame
-    .locator('[id="dvRow_NonStaff:LHR Deep"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-primary')
+    .locator(`[id="dvRow_NonStaff:${testData.resourceName}"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-primary`)
     .click();
 
-  await frame
-    .getByRole('button', {
-      name: 'Apply'
-    })
-    .click();
+await frame
+  .getByRole('button', {
+    name: testData.apply
+  })
+  .click();
 
   await page.waitForTimeout(3000);
 

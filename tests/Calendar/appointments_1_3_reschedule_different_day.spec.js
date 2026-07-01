@@ -1,6 +1,7 @@
 import { test } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { patientData ,testPatient} from '../../data/patientData.js';
 
 test('Reschedule Appointment To Different Day', async ({ page }) => {
 
@@ -20,9 +21,9 @@ test('Reschedule Appointment To Different Day', async ({ page }) => {
 
   await page.waitForTimeout(2000);
 
-  await frame
-    .getByPlaceholder('Search by Name / File No /')
-    .fill('Yt');
+await frame
+  .getByPlaceholder('Search by Name / File No /')
+  .fill(testPatient.searchName);
 
   await frame
     .locator('#btnPatientSearch')

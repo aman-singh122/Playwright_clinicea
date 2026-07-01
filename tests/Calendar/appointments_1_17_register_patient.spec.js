@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { patientData } from '../../data/patientData.js';
 
 test('Register Patient And Book Appointment', async ({ page }) => {
 
@@ -33,7 +34,7 @@ test('Register Patient And Book Appointment', async ({ page }) => {
   // Patient Details
   await patientFrame
     .locator('#txtFirstName')
-    .fill('Aman');
+    .fill(patientData.firstName);
 
   await patientFrame
     .locator('#txtLastName')
@@ -45,32 +46,32 @@ test('Register Patient And Book Appointment', async ({ page }) => {
     .click();
 
   await patientFrame
-    .getByRole('option', { name: 'M' })
+    .getByRole('option', { name: patientData.gender })
     .click();
 
   // Mobile
   await patientFrame
     .locator('#txtPrimary_cp_CtrlQuickPatient1_CtrlContactDetails1_CtrlMaster1_pnlMain_7_Mobile')
-    .fill('7462015068');
+    .fill(patientData.mobile);
 
   // Email
   await patientFrame
     .locator('#txtPrimary_cp_CtrlQuickPatient1_CtrlContactDetails1_CtrlMaster1_pnlMain_7_Email_1')
-    .fill('ranjannikhil334@gmail.com');
+    .fill(patientData.email);
 
   // DOB (simple way)
   await patientFrame
     .locator('#input_cp_CtrlQuickPatient1_dpPatientDateOfBirth_pnlDatetimePickerContainer')
-    .fill('01-Feb-2007');
+    .fill(patientData.dob);
 
   // Address
   await patientFrame
     .locator('#txtPrimary_cp_CtrlQuickPatient1_CtrlAddress1_CtrlMaster1_pnlMain_6_Address1')
-    .fill('Ranchi, Jharkhand');
+    .fill(patientData.address);
 
   await patientFrame
     .locator('#txtPrimary_cp_CtrlQuickPatient1_CtrlAddress1_CtrlMaster1_pnlMain_6_City')
-    .fill('Ranchi');
+    .fill(patientData.city);
 
   // Nationality
   await patientFrame
@@ -79,10 +80,10 @@ test('Register Patient And Book Appointment', async ({ page }) => {
 
   await patientFrame
     .getByRole('searchbox', { name: 'Search' })
-    .fill('indian');
+    .fill(patientData.nationality);
 
   await patientFrame
-    .getByRole('option', { name: 'Indian' })
+    .getByRole('option', { name: patientData.nationality })
     .click();
 
   // Save Patient
@@ -113,7 +114,7 @@ await patientFrame
 // Search Patient
 await calendarFrame
   .getByPlaceholder('Search by Name / File No /')
-  .fill('Aman');
+  .fill(patientData.firstName);
 
 await page.waitForTimeout(1000);
 
@@ -126,7 +127,7 @@ await page.waitForTimeout(3000);
 
 // Select Patient
 await calendarFrame
-  .getByText('Aman Singh')
+  .getByText(`${patientData.firstName} ${patientData.lastName}`)
   .first()
   .click();
 

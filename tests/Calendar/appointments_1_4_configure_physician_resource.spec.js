@@ -1,6 +1,7 @@
 import { test } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { testData } from '../../data/testData.js';
 
 test('Configure Physician And Resource Visibility', async ({ page }) => {
 
@@ -20,13 +21,16 @@ test('Configure Physician And Resource Visibility', async ({ page }) => {
 
   // Enable Doctor
   await frame
-    .locator('[id="dvRow_Staff:6b838973-a6cf-4f88-9403-22612855cd63"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-default.btn-xs.active')
-    .click();
+   .locator(
+  `[id="dvRow_Staff:${testData.doctorId}"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-default.btn-xs.active`
+) .click();
 
   // Enable Room 2
   await frame
-    .locator('[id="dvRow_NonStaff:Room 2"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-default.btn-xs.active')
-    .click();
+.locator(
+  `[id="dvRow_NonStaff:${testData.room2}"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-default.btn-xs.active`
+).click();
+
 
   // Turn First Doctor ON
   await frame
@@ -54,12 +58,16 @@ test('Configure Physician And Resource Visibility', async ({ page }) => {
 
   // Disable Doctor
   await frame
-    .locator('[id="dvRow_Staff:6b838973-a6cf-4f88-9403-22612855cd63"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-primary')
+    .locator(
+  `[id="dvRow_Staff:${testData.doctorId}"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-primary`
+)
     .click();
 
   // Disable Room 2
   await frame
-    .locator('[id="dvRow_NonStaff:Room 2"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-primary')
+    .locator(
+  `[id="dvRow_NonStaff:${testData.room2}"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-primary`
+)
     .click();
 
   // Apply Changes

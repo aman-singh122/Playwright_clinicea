@@ -1,6 +1,8 @@
 import { test } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { testData } from '../../data/testData.js';
+import { testPatient } from '../../data/patientData.js';
 
 test('Print Appointments', async ({ page }) => {
 

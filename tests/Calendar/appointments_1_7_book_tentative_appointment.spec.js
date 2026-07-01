@@ -1,6 +1,8 @@
 import { test } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { testPatient } from '../../data/patientData.js';
+import { testData } from '../../data/testData.js';
 
 test('Book Tentative Appointment', async ({ page }) => {
 
@@ -23,7 +25,7 @@ test('Book Tentative Appointment', async ({ page }) => {
   // Search Patient
   await frame
     .getByPlaceholder('Search by Name / File No /')
-    .fill('Yt');
+    .fill(testPatient.searchName);
 
   await page.waitForTimeout(1000);
 
@@ -36,7 +38,7 @@ test('Book Tentative Appointment', async ({ page }) => {
   // Tentative Subject
   await frame
     .locator('#txtSubject')
-    .fill('Tentative appointment with Mr. Wilson +1 (201) 553-3172');
+    .fill(testData.tentativeSubject);
 
   await page.waitForTimeout(1000);
 

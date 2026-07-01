@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { patientData , testPatient} from '../../data/patientData.js';
 
 test('Create and Delete Appointment', async ({ page }) => {
 
@@ -18,9 +19,9 @@ test('Create and Delete Appointment', async ({ page }) => {
     .click();
 
   // Search Patient
-  await frame
-    .getByPlaceholder('Search by Name / File No /')
-    .fill('Yt');
+await frame
+  .getByPlaceholder('Search by Name / File No /')
+  .fill(testPatient.searchName);
 
   await page.waitForTimeout(1000);
 
@@ -34,9 +35,13 @@ test('Create and Delete Appointment', async ({ page }) => {
 
   await page.waitForTimeout(3000);
 
-  console.log("Patient Visible:",
-    await frame.getByText('Ytrer Test').isVisible().catch(() => false)
-  );
+console.log(
+  "Patient Visible:",
+  await frame
+    .getByText(testPatient.displayName)
+    .isVisible()
+    .catch(() => false)
+);
 
   console.log("Add Service Visible:",
     await frame.getByText('Add Service').isVisible().catch(() => false)
@@ -59,7 +64,7 @@ await page.waitForTimeout(1000);
 // Click Add Item
 await frame
   .getByTitle('Add Item')
-  .nth(2)      // Agar first() kaam na kare to nth(2), nth(3) try karo
+  .nth(2)      
   .click();
 
 await page.waitForTimeout(1000);

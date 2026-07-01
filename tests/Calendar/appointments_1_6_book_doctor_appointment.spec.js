@@ -1,6 +1,8 @@
 import { test } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { testData } from '../../data/testData.js';
+import { testPatient } from '../../data/patientData.js';
 
 test('Book Doctor Appointment', async ({ page }) => {
 
@@ -27,8 +29,8 @@ test('Book Doctor Appointment', async ({ page }) => {
   // Enable Room1
   await frame
     .locator(
-      '[id="dvRow_NonStaff:Room1"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-default.btn-xs.active'
-    )
+  `[id="dvRow_NonStaff:${testData.room1}"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-default.btn-xs.active`
+)
     .click();
 
   // Toggle Doctor
@@ -67,7 +69,7 @@ test('Book Doctor Appointment', async ({ page }) => {
   // Search Patient
   await frame
     .getByPlaceholder('Search by Name / File No /')
-    .fill('yt');
+    .fill(testPatient.searchName);
 
   await frame
     .locator('#btnPatientSearch')
@@ -81,9 +83,9 @@ test('Book Doctor Appointment', async ({ page }) => {
     .click();
 
   await frame
-    .getByRole('option', {
-      name: 'Room1'
-    })
+.getByRole('option', {
+  name: testData.room1
+})
     .click();
 
   // Add Service
@@ -199,10 +201,9 @@ if (await closeBtn.isVisible().catch(() => false)) {
 
   // Disable Room1
   await frame
-    .locator(
-      '[id="dvRow_NonStaff:Room1"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-primary'
-    )
-    .click();
+.locator(
+  `[id="dvRow_NonStaff:${testData.room1}"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-primary`
+) .click();
 
   // Apply
   await frame

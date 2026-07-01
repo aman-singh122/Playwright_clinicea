@@ -1,6 +1,10 @@
 import { test } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { testData } from '../../data/testData.js';
+import { testPatient } from '../../data/patientData.js';
+
+
 test('View Appointment Audit Details', async ({ page }) => {
 
   test.setTimeout(180000);
@@ -22,7 +26,7 @@ test('View Appointment Audit Details', async ({ page }) => {
   // Search Patient
   await frame
     .getByPlaceholder('Search by Name / File No /')
-    .fill('Yt');
+    .fill(testPatient.searchName);
 
   await frame
     .locator('#btnPatientSearch')
@@ -32,7 +36,7 @@ test('View Appointment Audit Details', async ({ page }) => {
 
   // Add Service
   await frame
-    .getByText('Add Service')
+    .getByText(testData.addService)
     .click();
 
   await page.waitForTimeout(1000);
@@ -69,9 +73,11 @@ await page.waitForTimeout(1000);
     .getByTitle('Physician', { exact: true })
     .click();
 
-  await frame
-    .getByRole('option', { name: 'Account User' })
-    .click();
+await frame
+  .getByRole('option', {
+    name: testData.auditDoctor
+  })
+  .click();
 
   await page.waitForTimeout(1000);
 

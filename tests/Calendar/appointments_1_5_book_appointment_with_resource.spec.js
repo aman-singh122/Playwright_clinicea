@@ -1,6 +1,8 @@
 import { test } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import {testData} from '../../data/testData.js';
+import { patientData ,testPatient} from '../../data/patientData.js';
 
 test('Book And Delete Appointment With Resource', async ({ page }) => {
 
@@ -31,18 +33,16 @@ test('Book And Delete Appointment With Resource', async ({ page }) => {
   await page.waitForTimeout(1000);
 
   await frame
-    .locator(
-      '[id="dvRow_NonStaff:Room1"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-default.btn-xs.active'
-    )
-    .click();
+.locator(
+  `[id="dvRow_NonStaff:${testData.room1}"] > .col-md-2 > .toggle > .toggle-group > .btn.btn-default.btn-xs.active`
+).click();
 
   await page.waitForTimeout(1000);
 
   await frame
     .getByRole('button', {
-      name: /Apply/i
-    })
-    .click();
+  name: testData.applyButton
+}).click();
 
   await page.waitForTimeout(3000);
 
@@ -56,7 +56,7 @@ test('Book And Delete Appointment With Resource', async ({ page }) => {
   // Search Patient
   await frame
     .getByPlaceholder('Search by Name / File No /')
-    .fill('Yt');
+   .fill(testPatient.searchName);
 
   await page.waitForTimeout(1000);
 
@@ -69,14 +69,16 @@ test('Book And Delete Appointment With Resource', async ({ page }) => {
   // Add Service
  // Add Service
 await frame
-  .getByText('Add Service')
+  .getByText(testData.addService)
   .click();
 
 await page.waitForTimeout(2000);
 
 // Click Service tab
 await frame
-  .getByRole('button', { name: 'Service' })
+  .getByRole('button', {
+  name: testData.serviceButton
+})
   .click();
 
 await page.waitForTimeout(1000);
@@ -112,7 +114,9 @@ await page.waitForTimeout(1000);
 
   // Save Appointment
   await frame
-    .getByTitle('Save', { exact: true })
+   .getByTitle(testData.saveButton, {
+  exact: true
+})
     .click();
 
   await page.waitForTimeout(4000);

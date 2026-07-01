@@ -130,13 +130,6 @@ Create a `.env` file in project root.
 Example:
 
 ```env
-BASE_URL=https://<application-url>
-
-USERNAME=teststaff@carecure
-
-PASSWORD=Test1234**
-```
-
 ---
 
 ## Running Tests

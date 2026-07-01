@@ -1,6 +1,8 @@
 import { test } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { testData } from '../../data/testData.js';
+import { testPatient } from '../../data/patientData.js';
 
 test('Book And Delete Appointment', async ({ page }) => {
 
@@ -21,7 +23,7 @@ test('Book And Delete Appointment', async ({ page }) => {
   // Search Patient
   await frame
     .getByPlaceholder('Search by Name / File No /')
-    .fill('Yt');
+    .fill(testPatient.searchName);
 
   await frame
     .locator('#btnPatientSearch')

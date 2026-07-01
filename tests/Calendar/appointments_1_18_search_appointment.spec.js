@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { testPatient } from '../../data/patientData.js';
 
 test('Search Appointment', async ({ page }) => {
 
@@ -23,7 +24,7 @@ test('Search Appointment', async ({ page }) => {
   // Search Patient
   await frame
     .getByPlaceholder('Search by Name / File No /')
-    .fill('yt');
+    .fill(testPatient.searchName);
 
   await frame
     .locator('#btnPatientSearch')
@@ -50,7 +51,7 @@ test('Search Appointment', async ({ page }) => {
     .getByRole('searchbox', {
       name: 'Patient Mobile'
     })
-    .fill('+91565778687');
+    .fill(testPatient.mobile);
 
   await page.waitForTimeout(2000);
 

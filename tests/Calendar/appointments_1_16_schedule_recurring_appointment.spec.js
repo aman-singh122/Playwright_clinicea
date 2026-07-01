@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { login } from '../../utils/login.js';
 import { logout } from '../../utils/logout.js';
+import { testPatient } from '../../data/patientData.js';
+import { testData } from '../../data/testData.js';
 
 test('Schedule Recurring Appointment', async ({ page }) => {
 
@@ -21,9 +23,9 @@ test('Schedule Recurring Appointment', async ({ page }) => {
   await page.waitForTimeout(2000);
 
   // Search Patient
-  await frame
-    .getByPlaceholder('Search by Name / File No /')
-    .fill('Yt');
+await frame
+  .getByPlaceholder('Search by Name / File No /')
+  .fill(testPatient.searchName);
 
   await frame
     .locator('#btnPatientSearch')
